@@ -1,1 +1,1 @@
-Welcome to the DigiBP_VacherinFribourgeois wiki!
+Manual tasks are always physical tasks such as moving stuff around.
