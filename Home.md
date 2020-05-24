@@ -1,4 +1,4 @@
 Welcome to the DigiBP_VacherinFribourgeois wiki!
 
 
-![hallo](documentation/pictures/1.1.PNG)
+![](https://github.com/DigiBP/DigiBP_VacherinFribourgeois/blob/master/documentation/pictures/1.1.PNG)
