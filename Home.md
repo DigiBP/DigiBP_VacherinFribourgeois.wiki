@@ -58,7 +58,7 @@ Now each step in the Camunda process is explained in the following sub-chapters.
 
 <img src = "https://github.com/DigiBP/DigiBP_VacherinFribourgeois/blob/master/documentation/pictures/1.1.PNG?raw=true">
 
-## Check if preferred supplier is available
+## Check if preferred supplier is defined
 
 This task checks, whether there is an existing preferred supplier for the specified product category, received in the previous step. The variable componentCategory is injected into the decision table.  
 
@@ -88,11 +88,13 @@ This is the email being sent:
 
 <img src = "https://github.com/DigiBP/DigiBP_VacherinFribourgeois/blob/master/documentation/pictures/1.2%20message.png?raw=true">
 
-Hereby the first process is finished with "Supplier identified". 
+At the end the date/time, when the email was sent, is stored in a variable and saved in the Google sheet "supplierEmail".
 
-## Simulated supplier response (Integromat 2.1 and 2.2)
+Afterwards the system waits for seven days (technically 2 minutes). During the seven days the suppliers have time to send their offer. This allows the suppliers enough time to make a good proposal and is common industry practice.
 
-As this is not a real-life process with actual suppliers, our suppliers responses need to be simulated. For this purpose we created another Integromat scenario, where our virtual suppliers Fritz, Hans and Lisa make an offer via email. The scenario needs to be executed manually. Again, strategic purchaser Laurin receives the responses.
+## Response received (Integromat 2.1 and 2.2)
+
+As this is not a real-life process with actual suppliers, our supplier responses need to be simulated. For this purpose we created another Integromat scenario, where our virtual suppliers Fritz, Hans and Lisa make an offer via email. The scenario needs to be executed manually. Again, strategic purchaser Laurin receives the responses.
 
 ![](https://github.com/DigiBP/DigiBP_VacherinFribourgeois/blob/master/documentation/pictures/2.1.PNG?raw=true)
 
@@ -102,7 +104,7 @@ So that it is possible to further process the responses by machine, the response
 
 
 
-This could also be achieved in an actual case by providing a template for the RfX response. Afterwards, the needed information is extracted from the email in the following scenario. It runs every 15 minutes when turned on.
+This could also be achieved in an actual case by providing a template for the RFI response. Afterwards, the needed information is extracted from the email in the following scenario. It runs every 15 minutes when turned on.
 
 
 
@@ -111,14 +113,26 @@ This could also be achieved in an actual case by providing a template for the Rf
 Let us explain this step-by step. Every incoming supplier response goes through this process.
 
 - Step 1: Email is being fetched and marked as read in the inbox
-- *Step 2: Reset a value (Never) ??*
-- Step 3-6: By the means of Regex expressions we extract **price** and **experience**
-- Step 7-8: **price** and **experience** are put into variables.
-- Step 9: The **business key** is being read from the corresponding Google sheet
-- Step 10: email address, price, experience and business key are sent to the Camunda process via an HTTP POST request 
-- --> To be extended!!!
 
-## Check industry experience of potential suppliers
+- Step 2: The **emailDate** (send date), is extracted from the Google sheet "supplierEmail"
+
+- Step 3: The difference between the dates of the RFI request and the response of the supplier is calculated. It should be less than 7 days.
+
+  ![](https://github.com/DigiBP/DigiBP_VacherinFribourgeois/blob/master/documentation/pictures/2.2%20datediff.PNG?raw=true)
+
+- Step 4: The router forks the process
+
+- Step 5-8: If the response came on time, we extract **price** and **experience** by the means of Regex expressions
+
+- Step 5b: If the answer came too late, the supplier receives a rejection email.
+
+- Step 9-10: **price** and **experience** are put into variables.
+
+- Step 11: The **business key** is being read from the corresponding Google sheet
+
+- Step 12: **email address**, **price**, **experience** and **business key** are sent to the Camunda process via an HTTP POST request 
+
+## Check experience of potential suppliers
 
 To evaluate, whether the supplier is suitable for us, we first want to check the industry experience. This is important because we want our suppliers to have experience in delivering the high quality and safe products  a yacht needs. We demand a minimum experience of 3 years.
 
@@ -157,13 +171,21 @@ Hereby, the second process is completed with "Supplier responses collected".
 
 ## Select best supplier
 
-As the pricing varies from tender to tender and the best supplier selection depends on the **price** and **industry  experience** combination, the best supplier selection remains a user task. The user chooses the best combination of **price** and **industry experience** from the Google sheet "supplierResponse", sheet "Shortlist". The selected best supplier email address is inserted to the form field "selectedEmail" in Camunda. 
+As the pricing varies from tender to tender and the best supplier selection depends on the **price** and **industry  experience** combination, the best supplier selection remains a user task. The user chooses the best combination of **price** and **industry experience** from the Google sheet "supplierResponse", sheet "Shortlist".
 
---> insert Heroku-image
+![](https://github.com/DigiBP/DigiBP_VacherinFribourgeois/blob/master/documentation/pictures/Supplier%20response_Google%20Sheets.png?raw=true)
+
+The selected best supplier email address is inserted to the form field "selectedEmail" in Camunda. 
+
+![](https://github.com/DigiBP/DigiBP_VacherinFribourgeois/blob/master/documentation/pictures/Select%20best%20supplier_Heroku.png?raw=true)
 
 ## Invite supplier for contract negotiation via email and reject other suppliers (Integromat 3.1)
 
 If the supplier was selected as best supplier in the previous step, the invitation for contract negotiation is sent via Integromat. If the supplier was not awarded best supplier, an offer rejected email is being generated via Integromat. 
+
+
+
+
 
 ![](https://raw.githubusercontent.com/DigiBP/DigiBP_VacherinFribourgeois/master/documentation/pictures/3.1.PNG)
 
@@ -175,18 +197,40 @@ The process finishes with "Supplier selected".
 
 # User Management in Camunda
 
-In Camunda we created a group of two strategic purchasers "strategicPurchasing", which includes the users Max Meier and Lihong Wang. All user tasks in our process can be claimed by the group "StrategicPurchasing".
+In Camunda we created a group of two strategic purchasers "strategicPurchasing", which includes the users Max Meier and Lihong Wang. All user tasks in our process can be claimed by the group "StrategicPurchasing". 
 
 ![](https://github.com/DigiBP/DigiBP_VacherinFribourgeois/blob/master/documentation/pictures/UserTasks.PNG?raw=true)
 
-# Process Mining with Disco
+The users are given the respective authorizations.
+
+![](https://github.com/DigiBP/DigiBP_VacherinFribourgeois/blob/master/documentation/pictures/Camunda%20authorizations.PNG?raw=true)
+
+# Process Mining
+
+## Disco
+
+To process the log data in the process mining application Disco, it needs to be extracted from the API and transformed into the right format. This is done in the following Integromat scenario.
+
+![](https://github.com/DigiBP/DigiBP_VacherinFribourgeois/blob/master/documentation/pictures/5%20getlogfile.PNG?raw=true)
 
 Through process mining with Disco, it is easy to spot where the process has further improvement potential. Below we list a few interesting points which became clear.
 
-![](https://github.com/DigiBP/DigiBP_VacherinFribourgeois/blob/master/documentation/pictures/ProcessMining_Disco1.png)
+![](https://github.com/DigiBP/DigiBP_VacherinFribourgeois/blob/master/documentation/pictures/ProcessMining_Disco1.png?raw=true)
 
 In 7 out of total 11 cases, a new supplier had to be identified. The company would therefore be well adivsed to define additional “preferred suppliers” for component categories which currently lack a preferred supplier.
 
-![](https://github.com/DigiBP/DigiBP_VacherinFribourgeois/blob/master/documentation/pictures/ProcessMining_Disco2.png)
+![](https://github.com/DigiBP/DigiBP_VacherinFribourgeois/blob/master/documentation/pictures/ProcessMining_Disco2.png?raw=true)
 
 User tasks take obviously longer to be processed than automated tasks, the user task which takes the longest, should be a candidate for further automatization. Wang Lihong claimed 10 user tasks whereas Laurin Schmid claimed 8 user tasks. It can be said that Laurin Schmid is considerably faster to finish the user tasks than Wang Lihong.
+
+## Power BI
+
+Power BI accesses the process log via API from Camunda.
+
+With power BI, the strategic purchaser can gain insight into the microservice process which handles the supplier responses received.
+
+![](https://github.com/DigiBP/DigiBP_VacherinFribourgeois/blob/master/documentation/pictures/Power%20BI%20microservice.PNG?raw=true)
+
+On the left side, he sees the flow of the process and how many instances went which way. As the process is fully automated and goes through immediately, we do not bother about the duration of the individual tasks, although they could be seen as well.
+
+On the right side, he can check how many offers he receives each day and below how many of them, in percentage, the system automatically rejects due to a lack of industry experience.
