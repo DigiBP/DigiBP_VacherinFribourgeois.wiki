@@ -178,3 +178,15 @@ The process finishes with "Supplier selected".
 In Camunda we created a group of two strategic purchasers "strategicPurchasing", which includes the users Max Meier and Lihong Wang. All user tasks in our process can be claimed by the group "StrategicPurchasing".
 
 ![](https://github.com/DigiBP/DigiBP_VacherinFribourgeois/blob/master/documentation/pictures/UserTasks.PNG?raw=true)
+
+# Process mining with Disco
+
+Through process mining with Disco, it is easy to spot where the process has further improvement potential. In our case there are several interesting one can spot in the representation of our process in Disco:
+
+![](https://github.com/DigiBP/DigiBP_VacherinFribourgeois/blob/master/documentation/pictures/ProcessMining_Disco1.png)
+
+In 7 out of total 11 cases, a new supplier had to be identified. The company would therefore be well adivsed to define additional “preferred suppliers” for component categories which currently lack a preferred supplier.
+
+![](https://github.com/DigiBP/DigiBP_VacherinFribourgeois/blob/master/documentation/pictures/ProcessMining_Disco2.png)
+
+User tasks take longer to be processed that automated tasks, the user task which takes the longest, should be a candidate for further automatization. Wang Lihong claimed 10 user tasks whereas Laurin Schmid claimed 8 user tasks. It can be said that Laurin Schmid is considerably faster to finish the user tasks than Wang Lihong.
