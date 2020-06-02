@@ -70,8 +70,6 @@ If the component category is for example mast or wood, it results in true, meani
 
 In this process step, the preferred supplier from the decision table output and the component category from the chatbot entry are displayed. The use of the preferred supplier leads to a separate process "use existing supplier", which is not in the scope of this project.  
 
-![]()
-
 ## Identify suppliers
 
 Via a common Google search, the strategic purchaser looks for potential suppliers. She/he enters the email addresses to contact the suppliers into a Google sheet named "supplierEmail". For simplification purpose for the testing, this step was already done including 3 fictious email addresses - from suppliers Fritz, Hans and Lisa. Hereby the first process is finished with "Supplier defined". 
