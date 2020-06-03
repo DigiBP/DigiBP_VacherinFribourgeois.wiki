@@ -48,7 +48,7 @@ In this process step, the preferred supplier from the decision table output "pre
 
 ## Identify suppliers
 
-Via a common Google search, the strategic purchaser looks for potential suppliers. She or he enters the email addresses to contact the potential suppliers into a Google sheet named "supplierEmail". For testing purpose, this step we are using 3 dummy email addresses - from suppliers Fritz, Hans and Lisa. Hereby the first process is finished with "Supplier identified". 
+Via a common Google search, the strategic purchaser looks for potential suppliers. She or he enters the email addresses to contact the potential suppliers into a Google sheet named "supplierEmail". For testing purpose, we are using 3 dummy email addresses - from suppliers Fritz, Hans and Lisa, in this step. Hereby the first process is finished with "Supplier identified". 
 
 ## Send request for information (Integromat 1.2)
 
