@@ -1,1 +1,0 @@
-Celia, Heiko, Jessica, Stefan
