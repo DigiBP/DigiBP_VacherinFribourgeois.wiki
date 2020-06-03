@@ -96,9 +96,9 @@ Let us explain this step-by step. Every incoming supplier response goes through 
 
 - Step 4: The router forks the process
 
-- Step 5-8: If the response came on time, we extract **price** and **experience** by the means of Regex expressions
+- Step 5-8: If the response comes on time, we extract **price** and **experience** by the means of Regex expressions
 
-- Step 5b: If the answer came too late, the supplier receives a rejection email.
+- Step 5b: If the answer come too late, the supplier receives a rejection email.
 
 - Step 9-10: **price** and **experience** are put into variables.
 
@@ -108,7 +108,7 @@ Let us explain this step-by step. Every incoming supplier response goes through 
 
 ## Check experience of potential suppliers
 
-To evaluate, whether the supplier is suitable for us, we first want to check the industry experience. This is important because we want our suppliers to have experience in delivering the high quality and safe products  a yacht needs. We demand a minimum experience of 3 years.
+To evaluate, whether the supplier is suitable for us, we first want to check the industry experience. This is important because we want our suppliers to have experience in delivering the high quality and safe products a yacht needs. We demand a minimum experience of 3 years.
 
 ![](https://github.com/DigiBP/DigiBP_VacherinFribourgeois/blob/master/documentation/pictures/DMN%20shortlist.png?raw=true)
 
