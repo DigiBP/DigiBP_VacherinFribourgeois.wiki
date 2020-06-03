@@ -1,3 +1,3 @@
-In Camunda we created a group of three strategic purchasers "StrategicPurchasing", which includes the users Max Meier, Lihong Wang and Laurin Schmid. All user tasks in our process can be claimed by either user of the group "StrategicPurchasing". The users were given the necessary authorizations.
+In Camunda we created a group of three strategic purchasers "StrategicPurchasing", which includes the users Max Meier, Lihong Wang and Laurin Schmid. All user tasks in our process can be claimed by either user of the group "StrategicPurchasing". The users were given the necessary authorizations. The main purpose of the group "StrategicPurchasing" is that the strategic purchasers can assume/share the process responsibilities in case of absences and therefore ensure a smooth continuation. 
 
 ![](https://raw.githubusercontent.com/DigiBP/DigiBP_VacherinFribourgeois/master/documentation/pictures/Group%20strategic%20purchasing.png?raw=true)
